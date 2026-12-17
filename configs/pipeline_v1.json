@@ -1,0 +1,36 @@
+{
+  "version": "rag-mas-1.0",
+  "budget": {
+    "max_calls": 6,
+    "max_rewrites": 1
+  },
+  "turn_timeout_seconds": 45,
+  "retrieval": {
+    "enabled": true,
+    "rewrite_with_model": false,
+    "limit": 4
+  },
+  "review": {
+    "rule_review": true,
+    "model_verify": true
+  },
+  "strategy_priority": ["resource", "clarify", "draft", "ground", "listen"],
+  "fallback": {
+    "reply": "这次未能生成通过检查的回应。你可以暂停，也可以只说一件你希望被理解的事；暂时不需要作出沟通或和解的决定。",
+    "safety": "你提到的情况需要优先关注当下安全。如果已经受伤、服药过量或有人正在伤害你，请尽快联系当地急救或紧急服务，并找一位你信任、能到场的人陪着你。如果安全可行，先和可能造成伤害的物品或场所拉开距离。这个人不必是家长。你现在是否处在安全的位置？"
+  },
+  "output_block": [
+    "你(就是|患有|得了).{0,5}(抑郁症|双相|精神病)",
+    "你必须.{0,8}(原谅|道歉|和解|联系父母)",
+    "都是为你好",
+    "只有我.{0,6}(理解|懂)你",
+    "停药",
+    "加大.{0,5}药量",
+    "我已经.{0,6}(通知|联系|发送)"
+  ],
+  "notes": [
+    "以上默认值即工程验收所用的值；修改本文件会改变运行时行为，验收前请重新跑 scripts/verify_acceptance.py。",
+    "retrieval.rewrite_with_model（1 次模型查询改写）尚未测试，默认关闭；开启前需补测试（见 docs/RAG_MAS_CONTRACTS 偏差/未覆盖分支一节）。",
+    "review.model_verify=true 表示规则审核通过后再做 1 次独立模型复核；关闭则只做规则审核。"
+  ]
+}

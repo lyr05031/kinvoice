@@ -1,0 +1,75 @@
+#rehearsal-dialog { width:min(852px,calc(100% - 28px)); padding:22px 30px 16px; border-color:#e0e5db; font-size:15px; overscroll-behavior:contain; }
+#rehearsal-dialog:is([data-phase="choose"],[data-phase="paused"],[data-phase="clarify"],[data-phase="handoff"]) { width:min(550px,calc(100% - 28px)) }
+.sansi-top,.practice-heading,.parent-line,.coach-links,.reply-edit,.attempts,.marks,.cloud-check { display:flex; align-items:center; gap:12px }
+.sansi-top { padding:0 35px 15px 0; border-bottom:1px solid #d8e1d4; gap:9px }
+.sansi-top h2 { font: bold 24px/1.25 'Songti SC',serif; letter-spacing:2px }
+.sansi-top span { color:#5d7567; font-size:13px }
+.sansi-top small { margin-left:auto; font-size:12px; color:#4c6857; font-variant-numeric:tabular-nums }
+#rehearsal-dialog .choose-lead { margin-top:21px; font-size:21px; font-weight:600 }
+#rehearsal-dialog .feature-field { font-size:14px; margin:11px 0; min-width:0 }
+#rehearsal-dialog select { padding:10px 12px; height:43px; border-radius:9px }
+#rehearsal-dialog textarea { resize:vertical; padding:12px; line-height:1.55; font-size:16px; background:#fff; border-color:#a6bdab }
+#rehearsal-dialog :is(select,textarea):focus { outline:2px solid #527f6c; outline-offset:1px }
+#rehearsal-dialog .button { font-size:14px; min-height:40px; padding:9px 17px }
+#rehearsal-dialog .button:disabled { opacity:.55; cursor:default }
+#rehearsal-body[aria-busy="true"] { pointer-events:none }
+#rehearsal-status:empty { display:none }
+#rehearsal-status { color:#87512c }
+.practice-heading { margin:18px 0 12px; flex-wrap:wrap; gap:6px 10px; justify-content:space-between }
+.practice-heading h3 { font-size:20px; font-weight:650 }
+.practice-heading span,.last-answer { font-size:13px; color:#586f60 }
+.parent-line { background:#234e42; color:#fffdf5; border-radius:13px 13px 13px 3px; padding:16px 20px; margin-bottom:14px }
+.parent-line p { line-height:1.55; font-size:18px; font-weight:500 }
+.parent-line strong { font-weight:500; color:#d3e5d3; font-size:13px; white-space:nowrap; border-right:1px solid #729387; padding-right:14px }
+.last-answer { background:#f1f4eb; border-radius:10px; padding:10px 14px }
+.attempts { align-items:stretch; margin:0; gap:14px }
+.attempt { flex:1 1 0; min-width:0; padding:16px 18px; border-radius:12px; background:#f5f1e9; color:#6a543c }
+.attempt.current { background:#ecf2e8; color:#254d3d }
+.attempt strong { font-size:13px; font-variant-numeric:tabular-nums }
+.attempt p { line-height:1.6 }
+.attempt-text { margin:9px 0 12px; font-weight:600; font-size:17px; white-space:pre-wrap; color:#1e352c }
+.marks { flex-wrap:wrap; gap:6px }
+.marks span { font-size:12px; border-radius:5px; padding:4px 7px; white-space:nowrap }
+.marked { color:#23563e; background:#d7e8d7 }
+.unmarked { color:#80532b; background:#f3e3cb }
+.feedback-text { margin-top:12px; font-size:14px }
+.coach-links { align-items:flex-start; justify-content:space-between; gap:6px 25px; flex-wrap:wrap; margin:3px 0 }
+.coach-links details { max-width:100%; color:#375e4b; font-size:13px }
+.coach-links details[open] { flex-basis:100%; margin-bottom:0 }
+.coach-links summary { font-weight:500; margin-bottom:2px }
+.coach-links details[open] summary { margin-bottom:6px }
+.coach-links li { list-style:none }
+.coach-links ul { padding:10px; background:#f4f6ee; border-radius:10px }
+.reply-edit { border-top:1px solid #e0e4db; padding:12px 0 2px; display:block }
+#rehearsal-dialog .reply-edit label { margin:0 }
+#rehearsal-dialog .feature-actions { gap:10px; align-items:flex-end; margin:10px 0 }
+#rehearsal-dialog .feature-actions label { margin:0 }
+#rehearsal-dialog .practice-actions:not(:only-child) { border-top:1px solid #e0e4db; padding-top:13px; margin-top:14px }
+#rehearsal-dialog .practice-actions .feature-field { max-width:370px; margin-right:auto }
+#rehearsal-dialog .practice-actions select { height:40px; padding:8px 12px }
+.cloud-check { font-size:14px; margin:12px 0; line-height:1.6 }
+.cloud-check input { flex:none; width:17px; height:17px }
+@media(max-width:690px) {
+  #rehearsal-dialog { padding:16px 15px 10px; width:calc(100% - 16px); max-height:calc(100dvh - 14px) }
+  #rehearsal-dialog .dialog-close { top:7px; right:12px }
+  .sansi-top { gap:6px; flex-wrap:wrap; padding-bottom:10px }
+  .sansi-top h2 { font-size:20px }
+  .sansi-top span { display:none }
+  .sansi-top small { font-size:11px; max-width:100% }
+  .practice-heading { margin-top:12px }
+  .practice-heading h3 { font-size:18px }
+  .parent-line { padding:12px 14px; display:block }
+  .parent-line p { font-size:16px; margin-top:3px }
+  .parent-line strong { border:0 }
+  .attempts { flex-direction:column; gap:8px }
+  .attempt { padding:12px; flex:auto }
+  .attempt-text { font-size:16px; margin:6px 0 }
+  .feedback-text { margin-top:8px }
+  .marks { gap:4px }
+  .marks span { font-size:12px; padding:3px 5px }
+  #rehearsal-dialog .feature-actions { gap:7px }
+  #rehearsal-dialog .button { padding:9px 11px; font-size:13px }
+  #rehearsal-dialog .practice-actions .feature-field { flex-basis:100%; max-width:none }
+  .coach-links { gap:0 6px }
+  .coach-links > details { margin:6px 0; font-size:12px }
+}
